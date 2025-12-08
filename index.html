@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M.A.V.E.R.I.C.K.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    @keyframes glitch {
+      0% { text-shadow: 2px 2px 0px #ff0000, -2px -2px 0px #00ff00; }
+      25% { text-shadow: -2px 2px 0px #ff0000, 2px -2px 0px #00ff00; }
+      50% { text-shadow: 2px -2px 0px #ff0000, -2px 2px 0px #00ff00; }
+      75% { text-shadow: -2px -2px 0px #ff0000, 2px 2px 0px #00ff00; }
+      100% { text-shadow: 2px 2px 0px #ff0000, -2px -2px 0px #00ff00; }
+    }
+    .animate-glitch {
+      animation: glitch 2s infinite linear alternate-reverse;
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.5s ease-out forwards;
+    }
+    .animate-blink-caret {
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    /* Custom scrollbar for cyber aesthetic */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #000; 
+      border-left: 1px solid #1f2937;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #22c55e; 
+      border-radius: 0;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #16a34a; 
+    }
+    
+    /* Comic Book Specific Styles */
+    .comic-page {
+      width: 210mm;
+      height: 297mm;
+      background-color: white;
+      color: black;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+    .comic-font {
+      font-family: 'Courier New', Courier, monospace; /* Fallback, would use specific comic font if available */
+    }
+    .comic-bubble {
+      background: white;
+      border: 2px solid black;
+      border-radius: 50%;
+      padding: 10px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.2;
+      color: black;
+      box-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "rxjs": "https://aistudiocdn.com/rxjs@^7.8.2?conditions=es2015",
+    "rxjs/operators": "https://aistudiocdn.com/rxjs@^7.8.2/operators?conditions=es2015",
+    "rxjs/ajax": "https://aistudiocdn.com/rxjs@^7.8.2/ajax?conditions=es2015",
+    "rxjs/webSocket": "https://aistudiocdn.com/rxjs@^7.8.2/webSocket?conditions=es2015",
+    "rxjs/testing": "https://aistudiocdn.com/rxjs@^7.8.2/testing?conditions=es2015",
+    "rxjs/fetch": "https://aistudiocdn.com/rxjs@^7.8.2/fetch?conditions=es2015",
+    "@angular/compiler": "https://next.esm.sh/@angular/compiler@^21.0.1?external=rxjs",
+    "@angular/platform-browser": "https://next.esm.sh/@angular/platform-browser@^21.0.1?external=rxjs",
+    "@angular/core": "https://next.esm.sh/@angular/core@^21.0.1?external=rxjs",
+    "@google/genai": "https://next.esm.sh/@google/genai@^1.30.0?external=rxjs",
+    "@angular/common": "https://next.esm.sh/@angular/common@^21.0.1?external=rxjs"
+  }
+}
+</script>
+</head>
+<body class="bg-black text-green-400 font-mono overflow-hidden">
+  <app-root></app-root>
+</body>
+</html>
